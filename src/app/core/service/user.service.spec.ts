@@ -9,6 +9,7 @@ import {
 } from '@angular/common/http/testing';
 import { LoginRequest } from '../models/LoginRequest';
 import { LoginResponse } from '../models/LoginResponse';
+import { UserListResponse } from '../models/UserListResponse';
 
 describe('UserService', () => {
   let service: UserService;
@@ -69,14 +70,15 @@ describe('UserService', () => {
       login: 'user',
       password: 'password',
     };
-    const loginResponse: LoginResponse = {
+    const backendResponse: LoginResponse = {
       token: 'this-is-my-token',
       fullName: 'John Doe',
     };
+    let serviceResponse: LoginResponse | undefined;
 
     // WHEN
     service.login(credentials).subscribe((response) => {
-      expect(response).toEqual(loginResponse);
+      serviceResponse = response;
     });
 
     // THEN
@@ -84,6 +86,33 @@ describe('UserService', () => {
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(credentials);
 
-    req.flush(loginResponse);
+    req.flush(backendResponse);
+    expect(serviceResponse).toEqual(backendResponse);
+  });
+
+  it('should get user list', () => {
+    // GIVEN
+    const backendResponse: UserListResponse = {
+      users: [
+        {
+          id: 1,
+          firstName: 'John',
+          lastName: 'Doe',
+        },
+      ],
+    };
+    let serviceResponse: UserListResponse | undefined;
+
+    // WHEN
+    service.getUsers().subscribe((response) => {
+      serviceResponse = response;
+    });
+
+    // THEN
+    const req = httpMock.expectOne('/api/users');
+    expect(req.request.method).toBe('GET');
+
+    req.flush(backendResponse);
+    expect(serviceResponse).toEqual(backendResponse);
   });
 });
