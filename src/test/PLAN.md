@@ -28,7 +28,7 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 - [x] Consultation : `getUser()` avec un identifiant valide → détails attendus.
 - [x] Création : `addUser()` avec des données valides → requête envoyée.
 - [x] Modification : `updateUser()` avec des données valides → détails modifiés attendus.
-- [ ] Suppression : `deleteUser()` avec un identifiant existant → requête envoyée.
+- [x] Suppression : `deleteUser()` avec un identifiant existant → requête envoyée.
 
 ### UserMockService
 

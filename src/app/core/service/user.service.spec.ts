@@ -193,4 +193,18 @@ describe('UserService', () => {
     req.flush(backendResponse);
     expect(serviceResponse).toEqual(backendResponse);
   });
+
+  it('should delete user', () => {
+    // GIVEN
+    const userId = 1;
+
+    // WHEN
+    service.deleteUser(userId).subscribe();
+
+    // THEN
+    const req = httpMock.expectOne(`/api/users/${userId}`);
+    expect(req.request.method).toBe('DELETE');
+
+    req.flush(null);
+  });
 });
