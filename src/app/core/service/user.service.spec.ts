@@ -7,6 +7,8 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
+import { LoginRequest } from '../models/LoginRequest';
+import { LoginResponse } from '../models/LoginResponse';
 
 describe('UserService', () => {
   let service: UserService;
@@ -59,5 +61,29 @@ describe('UserService', () => {
     expect(req.request.body).toEqual(user);
 
     req.flush(null);
+  });
+
+  it('should login user', () => {
+    // GIVEN
+    const credentials: LoginRequest = {
+      login: 'user',
+      password: 'password',
+    };
+    const loginResponse: LoginResponse = {
+      token: 'this-is-my-token',
+      fullName: 'John Doe',
+    };
+
+    // WHEN
+    service.login(credentials).subscribe((response) => {
+      expect(response).toEqual(loginResponse);
+    });
+
+    // THEN
+    const req = httpMock.expectOne('/api/login');
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual(credentials);
+
+    req.flush(loginResponse);
   });
 });
