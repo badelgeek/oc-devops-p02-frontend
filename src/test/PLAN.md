@@ -25,7 +25,7 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 - [x] Inscription : `register()` avec des données valides → requête envoyée.
 - [x] Connexion : `login()` avec des identifiants valides → réponse attendue.
 - [x] Liste : `getUsers()` → liste attendue.
-- [ ] Consultation : `getUser()` avec un identifiant valide → détails attendus.
+- [x] Consultation : `getUser()` avec un identifiant valide → détails attendus.
 - [ ] Création : `addUser()` avec des données valides → requête envoyée.
 - [ ] Modification : `updateUser()` avec des données valides → détails modifiés attendus.
 - [ ] Suppression : `deleteUser()` avec un identifiant existant → requête envoyée.

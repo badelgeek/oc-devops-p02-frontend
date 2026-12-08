@@ -10,6 +10,7 @@ import {
 import { LoginRequest } from '../models/LoginRequest';
 import { LoginResponse } from '../models/LoginResponse';
 import { UserListResponse } from '../models/UserListResponse';
+import { UserDetail } from '../models/UserDetail';
 
 describe('UserService', () => {
   let service: UserService;
@@ -110,6 +111,31 @@ describe('UserService', () => {
 
     // THEN
     const req = httpMock.expectOne('/api/users');
+    expect(req.request.method).toBe('GET');
+
+    req.flush(backendResponse);
+    expect(serviceResponse).toEqual(backendResponse);
+  });
+
+  it('should get user details', () => {
+    // GIVEN
+    const userId = 1;
+    const backendResponse: UserDetail = {
+      id: userId,
+      login: 'user',
+      firstName: 'John',
+      lastName: 'Doe',
+      createdAt: '2026-12-08T10:00:00Z',
+    };
+    let serviceResponse: UserDetail | undefined;
+
+    // WHEN
+    service.getUser(userId).subscribe((response) => {
+      serviceResponse = response;
+    });
+
+    // THEN
+    const req = httpMock.expectOne(`/api/users/${userId}`);
     expect(req.request.method).toBe('GET');
 
     req.flush(backendResponse);
