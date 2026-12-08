@@ -22,7 +22,7 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 
 - [x] Initialisation : service créé.
 - [x] Token : `setToken()` puis `getToken()` → token retourné.
-- [ ] Inscription : `register()` avec des données valides → requête envoyée.
+- [x] Inscription : `register()` avec des données valides → requête envoyée.
 - [ ] Connexion : `login()` avec des identifiants valides → réponse attendue.
 - [ ] Liste : `getUsers()` → liste attendue.
 - [ ] Consultation : `getUser()` avec un identifiant valide → détails attendus.
