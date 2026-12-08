@@ -141,4 +141,24 @@ describe('UserService', () => {
     req.flush(backendResponse);
     expect(serviceResponse).toEqual(backendResponse);
   });
+
+  it('should add user', () => {
+    // GIVEN
+    const user: CreateUserRequest = {
+      login: 'user',
+      password: 'password',
+      firstName: 'John',
+      lastName: 'Doe',
+    };
+
+    // WHEN
+    service.addUser(user).subscribe();
+
+    // THEN
+    const req = httpMock.expectOne('/api/users');
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual(user);
+
+    req.flush(null);
+  });
 });
