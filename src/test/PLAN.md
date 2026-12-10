@@ -88,10 +88,10 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 
 ### UserCreateComponent
 
-#### Tests unitaires — `UserService`, formulaire et routeur simulés
+#### Test d’intégration — composant, `UserService` réel et HTTP simulé
 
-- [ ] Initialisation : composant créé → instance disponible.
-- [ ] Création : formulaire valide soumis → `addUser()` appelé avec les données saisies.
+- [x] Initialisation : composant créé → instance disponible.
+- [x] Création : formulaire valide soumis → requête `POST /api/users` avec les données saisies.
 - [ ] Création : réponse valide reçue → navigation effectuée.
 
 ### UserDetailComponent

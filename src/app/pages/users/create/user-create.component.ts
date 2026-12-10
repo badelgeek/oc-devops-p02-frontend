@@ -4,8 +4,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
-import { CreateUserRequest } from '../../core/models/CreateUserRequest';
-import { UserService } from '../../core/service/user.service';
+import { CreateUserRequest } from '../../../core/models/CreateUserRequest';
+import { UserService } from '../../../core/service/user.service';
 
 @Component({
   selector: 'app-user-create',
