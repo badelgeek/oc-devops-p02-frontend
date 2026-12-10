@@ -35,6 +35,7 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 #### Tests unitaires — service et routeur simulés
 
 - [x] Accès : token présent → navigation autorisée.
+- [ ] Accès : token absent → redirection vers Login.
 
 ### AuthInterceptor
 
@@ -58,14 +59,18 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 
 #### Tests unitaires
 
-- [ ] Initialisation : composant créé → instance disponible.
+- [x] Initialisation : composant créé → instance disponible.
 
 ### RegisterComponent
 
-#### Tests unitaires — `UserService` simulé
+#### Tests unitaires — composant et formulaire
 
 - [x] Initialisation : composant créé → instance disponible.
-- [ ] Formulaire : formulaire valide soumis → `register()` appelé avec les données saisies.
+- [x] Formulaire : données requises renseignées → formulaire valide.
+
+#### Test d’intégration — composant, `UserService` réel et HTTP simulé
+
+- [x] Inscription : formulaire valide soumis → requête `POST /api/register` avec les données saisies.
 
 ### LoginComponent
 
@@ -88,16 +93,24 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 
 ### UserCreateComponent
 
-#### Test d’intégration — composant, `UserService` réel et HTTP simulé
+#### Test unitaire — création du composant
 
 - [x] Initialisation : composant créé → instance disponible.
+
+#### Test d’intégration — composant, `UserService` réel et HTTP simulé
+
 - [x] Création : formulaire valide soumis → requête `POST /api/users` avec les données saisies.
 - [ ] Création : réponse valide reçue → navigation effectuée.
 
 ### UserDetailComponent
 
-#### Tests unitaires — `UserService`, formulaire et routeur simulés
+#### Tests unitaires — composant et formulaire
 
-- [ ] Consultation : identifiant valide présent dans la route → détails demandés et affichés.
-- [ ] Modification : formulaire valide soumis → `updateUser()` appelé avec l’identifiant et les données.
+- [x] Initialisation : composant créé → instance disponible.
+- [x] Mode édition : activé → champs modifiables activés.
+
+#### Tests d’intégration — composant, `UserService` réel et HTTP simulé
+
+- [x] Consultation : identifiant fourni par `ActivatedRoute` → détails chargés et affichés.
+- [x] Modification : formulaire soumis → requête `PUT` et détails mis à jour dans le formulaire.
 - [ ] Suppression : utilisateur existant → `deleteUser()` appelé avec son identifiant.
