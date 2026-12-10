@@ -58,7 +58,6 @@ describe('Auth Interceptor', () => {
 
     // THEN
     const req = httpMock.expectOne('/');
-    console.log(req.request.headers.get('Authorization'));
     expect(req.request.headers.get('Authorization')).toBeNull();
 
     req.flush(null);
