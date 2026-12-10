@@ -81,10 +81,10 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 
 ### UsersComponent
 
-#### Tests unitaires — `UserService` simulé
+#### Test d’intégration — composant, `UserService` réel et HTTP simulé
 
-- [ ] Initialisation : composant créé → instance disponible.
-- [ ] Liste : utilisateurs reçus → utilisateurs affichés.
+- [x] Initialisation : composant créé → instance disponible.
+- [x] Liste : utilisateurs reçus → utilisateurs affichés.
 
 ### UserCreateComponent
 

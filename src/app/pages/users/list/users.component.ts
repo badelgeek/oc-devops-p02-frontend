@@ -3,8 +3,8 @@ import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
-import { UserService } from '../../core/service/user.service';
-import { UserLight } from '../../core/models/UserLight';
+import { UserService } from '../../../core/service/user.service';
+import { UserLight } from '../../../core/models/UserLight';
 
 @Component({
   selector: 'app-users',
