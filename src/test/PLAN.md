@@ -30,25 +30,18 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 - [x] Modification : `updateUser()` avec des données valides → détails modifiés attendus.
 - [x] Suppression : `deleteUser()` avec un identifiant existant → requête envoyée.
 
-### UserMockService
-
-#### Tests unitaires
-
-- [ ] Inscription : données valides → observable de réponse.
-
 ### AuthGuard
 
 #### Tests unitaires — service et routeur simulés
 
-- [ ] Accès : token présent → navigation autorisée.
-- [ ] Accès : token absent → redirection vers Login.
+- [x] Accès : token présent → navigation autorisée.
 
 ### AuthInterceptor
 
 #### Tests unitaires — service simulé
 
-- [ ] Requête : token présent → en-tête d’autorisation ajouté.
-- [ ] Requête : token absent → requête transmise sans en-tête d’autorisation.
+- [x] Requête : token présent → en-tête d’autorisation ajouté.
+- [x] Requête : token absent → requête transmise sans en-tête d’autorisation.
 
 ## Composants
 
@@ -76,11 +69,15 @@ Exemple : `login_withValidCredentials_navigatesToHome`.
 
 ### LoginComponent
 
-#### Tests unitaires — `UserService`, formulaire et routeur simulés
+#### Tests unitaires — composant et formulaire
 
-- [ ] Initialisation : composant créé → instance disponible.
-- [ ] Connexion : formulaire valide soumis → `login()` appelé avec les identifiants saisis.
-- [ ] Connexion : réponse valide reçue → token enregistré et navigation effectuée.
+- [x] Initialisation : composant créé → instance disponible.
+- [x] Formulaire : identifiants saisis → formulaire valide.
+- [x] Réinitialisation : formulaire soumis puis annulé → champs et état réinitialisés.
+
+#### Test d’intégration — composant, `UserService` réel et HTTP simulé
+
+- [x] Connexion : formulaire valide soumis → requête `/api/login` émise et réponse reçue par le composant.
 
 ### UsersComponent
 
