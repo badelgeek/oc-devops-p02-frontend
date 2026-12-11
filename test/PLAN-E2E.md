@@ -32,3 +32,11 @@ Spec : `cypress/e2e/login.cy.ts`
 - [x] Ouverture de `/login` → formulaire, champs Login et Password, boutons Login et Cancel visibles.
 - [x] Annulation : champs remplis puis clic sur Cancel → tous les champs sont vides.
 - [x] Connexion : formulaire valide soumis → requête API mockée avec les identifiants saisis, liste vide reçue et navigation vers `/users`.
+
+### User creation
+
+Spec : `cypress/e2e/user-create.cy.ts`
+
+- [x] Connexion mockée puis ouverture de `/users/new` → formulaire et champs visibles.
+- [x] Annulation → retour à `/users`.
+- [x] Création : formulaire valide soumis → requête API mockée avec les données saisies et utilisateur affiché dans la liste.
