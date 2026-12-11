@@ -6,6 +6,7 @@ const coveragePlugin = require('cypress-monocart-coverage');
 
 export default defineConfig({
   defaultBrowser: 'chrome',
+  experimentalInteractiveRunEvents: true,
 
   e2e: {
     baseUrl: 'http://localhost:4200',

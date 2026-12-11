@@ -7,7 +7,7 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 To start a local development server, run:
 
 ```bash
-ng serve
+npm start
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
@@ -38,21 +38,49 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ## Running unit tests
 
-To execute unit tests with the [Jest](https://jestjs.io/) test runner, use the following command:
+Run the unit tests with [Jest](https://jestjs.io/):
 
 ```bash
-jest
+npm test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Run Jest in watch mode while editing tests:
 
 ```bash
-ng e2e
+npm run test:watch
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Run the tests and print the coverage summary in the terminal:
+
+```bash
+npm run test:coverage
+```
+
+View the [Jest HTML coverage report](https://htmlpreview.github.io/?https://github.com/badelgeek/oc-devops-p02-frontend/blob/main/test/reports/coverage/index.html).
+
+## Running end-to-end tests with Cypress
+
+Start the Angular development server in one terminal:
+
+```bash
+npm start
+```
+
+Then, from `frontend/`, run Cypress in interactive mode:
+
+```bash
+npm run test:e2e:open
+```
+
+Or run all E2E specs in headless mode:
+
+```bash
+npm run test:e2e
+```
+
+The current E2E specs mock the API, so the backend is not required. Cypress writes the coverage report to `test/reports/coverage-e2e/`.
+
+View the [Cypress E2E HTML coverage report](https://htmlpreview.github.io/?https://github.com/badelgeek/oc-devops-p02-frontend/blob/main/test/reports/coverage-e2e/index.html).
 
 ## Additional Resources
 
