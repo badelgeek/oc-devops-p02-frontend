@@ -24,3 +24,11 @@ Spec : `cypress/e2e/register.cy.ts`
 - [x] Ouverture de `/register` → formulaire, champs First Name, Last Name, Login et Password, boutons Register et Cancel visibles.
 - [x] Annulation : champs remplis puis clic sur Cancel → tous les champs sont vides.
 - [x] Inscription : formulaire valide soumis → requête API mockée avec les données saisies et navigation vers `/login`.
+
+### Login
+
+Spec : `cypress/e2e/login.cy.ts`
+
+- [x] Ouverture de `/login` → formulaire, champs Login et Password, boutons Login et Cancel visibles.
+- [x] Annulation : champs remplis puis clic sur Cancel → tous les champs sont vides.
+- [x] Connexion : formulaire valide soumis → requête API mockée avec les identifiants saisis, liste vide reçue et navigation vers `/users`.
