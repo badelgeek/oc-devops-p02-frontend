@@ -40,3 +40,13 @@ Spec : `cypress/e2e/user-create.cy.ts`
 - [x] Connexion mockée puis ouverture de `/users/new` → formulaire et champs visibles.
 - [x] Annulation → retour à `/users`.
 - [x] Création : formulaire valide soumis → requête API mockée avec les données saisies et utilisateur affiché dans la liste.
+
+### User details
+
+Spec : `cypress/e2e/user-detail.cy.ts`
+
+- [x] Connexion mockée puis ouverture des détails d’un utilisateur → requête GET et informations affichées.
+- [x] Mode édition : clic sur Edit → login, password, prénom et nom activés, ID et date toujours désactivés.
+- [x] Modification : champs édités puis Save → requête PUT mockée, message de succès et retour au mode consultation.
+- [x] Suppression : clic sur Delete puis confirmation → requête DELETE mockée, retour à `/users` et utilisateur absent de la liste.
+
